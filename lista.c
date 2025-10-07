@@ -1,3 +1,5 @@
+#include <stdio.h>
+#include <stdlib.h>
 #include "lista.h"
 /* coloque demais includes aqui */
 
@@ -16,12 +18,22 @@ struct lista {
 /* ---------------------------------------------------------------------- */
 
 struct lista *lista_cria (){
+    struct lista *l;
+    l = malloc(sizeof(struct lista));
+    if (!l)
+        return NULL;
+    return l;
 }
 
 void lista_destroi (struct lista **lista){
+    if (lista && *lista){
+        free(*lista);
+        *lista = NULL;
+    }
 }
 
 int lista_insere_inicio (struct lista *lista, int chave){
+    
 }
 
 int lista_insere_fim (struct lista *lista, int chave){
