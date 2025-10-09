@@ -46,7 +46,7 @@ int lista_insere_inicio (struct lista *lista, int chave){
     n -> chave = chave;
     n -> prox = lista -> ini;
 
-    lista -> ini = &n;
+    lista -> ini = n;
     lista -> tamanho++;
 
     return 1;
@@ -54,7 +54,7 @@ int lista_insere_inicio (struct lista *lista, int chave){
 }
 
 int lista_insere_fim (struct lista *lista, int chave){
-    struct nodo *n;
+    struct nodo *n, *fim;
     n = malloc (sizeof(struct nodo));
     if (!n)
         return 0;
@@ -62,41 +62,142 @@ int lista_insere_fim (struct lista *lista, int chave){
     n -> chave = chave;
     n -> prox = NULL;
 
-    struct nodo *fim;
+    if (lista -> ini == NULL)
+    {
+        lista -> ini = n;
+        return 1;
+    }
+    else {
     fim = lista -> ini;
 
     while (fim -> prox != NULL){
         fim = fim -> prox;  
     }
 
-    fim -> prox = &n;
+    fim -> prox = n;
+    return 1;
+    }
+}
+
+int lista_insere_ordenado (struct lista *lista, int chave){
+    struct nodo *n, *position;
+    n = malloc(sizeof(struct nodo));
+    if (!n)
+        return 0;
+
+    n -> chave = chave;
+
+    position = lista -> ini;
+    
+    while (chave > position -> chave){
+        position = position -> prox;
+    }
+
+    n -> prox = position -> prox;
+    position -> prox = n;
+
+    return 1;
+
+}
+
+int lista_remove_inicio (struct lista *lista, int *chave){
+    struct nodo *n, *ini;
+
+    if (lista -> ini == NULL)
+       return 0;
+
+    ini = lista -> ini;
+    n = ini -> prox;
+
+    *chave = ini -> chave;
+
+    free(ini);
+    ini = NULL;
+
+    lista -> ini = n;
+    return 1;    
+ 
+    
+
+}
+
+int lista_remove_fim (struct lista *lista, int *chave){
+    struct nodo *fim, *anterior;
+
+    if (lista -> ini == NULL)
+        return 0;
+
+    fim = lista -> ini;
+
+    while (fim -> prox != NULL){
+        anterior = fim;
+        fim = fim -> prox;
+    }
+    
+    *chave = fim -> chave;
+
+    if (fim){
+    free(fim);
+    fim = NULL;
+    anterior -> prox = NULL;
+    }
 
     return 1;
 }
 
-int lista_insere_ordenado (struct lista *lista, int chave){
-}
-
-int lista_remove_inicio (struct lista *lista, int *chave){
-}
-
-int lista_remove_fim (struct lista *lista, int *chave){
-}
-
 int lista_remove_ordenado (struct lista *lista, int chave){
+    struct nodo *atual, *anterior;
+    atual = lista -> ini;
+
+    while ((atual -> prox != NULL) && (atual -> chave != chave)){
+        anterior = atual;
+        atual = atual -> prox;
+    }
+
+    if (atual -> chave != chave){
+        return 0;
+    }
+    else {
+        anterior -> prox = atual -> prox;
+        
+        free(atual);
+        atual = NULL;
+
+        return 1;
+    }
 }
 
 int lista_vazia (struct lista *lista){
+    if (lista -> ini == NULL)
+        return 1;
+    return 0;
 }
 
 int lista_tamanho (struct lista *lista){
+    return (lista -> tamanho);
 }
 
 int lista_pertence (struct lista *lista, int chave){
+    struct nodo *n;
+    n = lista -> ini;
+    
+    while ((n -> prox != NULL) && (n -> chave != chave)){
+        n = n -> prox;
+    }
+
+    if (n -> chave != chave)
+        return 0;
+    return 1;
 }
 
 void lista_inicia_iterador (struct lista *lista){
+    lista -> ptr = lista -> ini;
 }
 
 int lista_incrementa_iterador (struct lista *lista, int *chave){
+    if (lista -> ptr -> prox == NULL)
+        return 0;
+    *chave = lista -> ptr -> chave;
+    lista -> ptr = lista -> ptr -> prox;
+    return 1;
 }
