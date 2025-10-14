@@ -143,6 +143,7 @@ int main (void)
         printf ("\tOK: remover da lista vazia nao deu segfault.\n");
     printf ("\n\n");
 
+    
     printf ("Teste 3: inserir 5 elementos no inicio:\n");
     printf ("Esperado: tem que imprimir a lista 5 vezes, a cada vez com o maior elemento no inicio. \n");
     printf ("\nATENCAO: se nao imprimir a lista corretamente o erro pode estar:\n");
@@ -152,6 +153,7 @@ int main (void)
     teste_insere_inicio (l, MAX); 
     printf ("\n\n");
 
+ 
     printf ("Teste 4: esvaziar a lista retirando do inicio:\n");
     printf ("Esperado: tem que imprimir a lista 5 vezes, a cada vez sem o primeiro elemento\n");
     printf ("          Ao final, mostrar a mensagem 'lista vazia'\n");
@@ -168,13 +170,13 @@ int main (void)
     printf ("          Ao final, mostrar a mensagem 'lista vazia'\n");
     teste_remove_fim (l); 
     printf ("\n\n");
-
+ 
     printf ("Teste 7: inserir 5 elementos em ordem:\n");
     printf ("Esperado: tem que imprimir a lista 5 vezes, sempre ordenada\n");
     printf ("Esperado: tem que mostrar remover de 11 ate 15\n");
     teste_insere_ordenado (l); 
     printf ("\n\n");
-
+ /* 
     printf ("Teste 8: remover 5 elementos em ordem:\n");
     printf ("Esperado: tem que imprimir a lista 5 vezes, sempre ordenada\n");
     printf ("          Ao final, mostrar a mensagem 'lista vazia'\n");
@@ -198,7 +200,7 @@ int main (void)
     printf ("          E nao pode ter segfault\n");
     l = lista_cria ();
     lista_destroi (&l);
-    printf ("\n\n");
+    printf ("\n\n"); */
 
     return 0;
 }

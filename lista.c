@@ -38,8 +38,12 @@ void lista_destroi (struct lista **lista){
 }
 
 int lista_insere_inicio (struct lista *lista, int chave){
+    if (!lista)
+        return 0;
+
     struct nodo *n;
     n = malloc(sizeof(struct nodo));
+    
     if(!n)
         return 0;
 
@@ -75,27 +79,47 @@ int lista_insere_fim (struct lista *lista, int chave){
     }
 
     fim -> prox = n;
+    lista -> tamanho++;
     return 1;
     }
 }
 
 int lista_insere_ordenado (struct lista *lista, int chave){
-    struct nodo *n, *position;
+    if (!lista)
+        return 0;
+
+    struct nodo *n, *position, *anterior;
     n = malloc(sizeof(struct nodo));
+
     if (!n)
         return 0;
 
     n -> chave = chave;
 
+/*     if (lista -> ini == NULL){
+        lista -> ini = n;
+        return 1;
+    } */
+
     position = lista -> ini;
+
+    if (chave < (lista -> ini) -> chave){
+        n -> prox = lista -> ini;
+        lista -> ini = n;
+        lista -> tamanho++;
+        return 1;
+    }
+
     
-    while (chave > position -> chave){
+    while (chave > position -> chave && position -> prox != NULL){
+        anterior = position;
         position = position -> prox;
     }
 
-    n -> prox = position -> prox;
-    position -> prox = n;
+    n -> prox = position;
+    anterior -> prox = n;
 
+    lista -> tamanho++;
     return 1;
 
 }
@@ -115,6 +139,7 @@ int lista_remove_inicio (struct lista *lista, int *chave){
     ini = NULL;
 
     lista -> ini = n;
+    lista -> tamanho--;
     return 1;    
  
     
@@ -140,7 +165,11 @@ int lista_remove_fim (struct lista *lista, int *chave){
     free(fim);
     fim = NULL;
     anterior -> prox = NULL;
+    lista -> tamanho--;
     }
+
+    if (lista -> tamanho < 0)
+        lista -> ini = NULL;
 
     return 1;
 }
@@ -195,9 +224,11 @@ void lista_inicia_iterador (struct lista *lista){
 }
 
 int lista_incrementa_iterador (struct lista *lista, int *chave){
-    if (lista -> ptr -> prox == NULL)
+    if (lista->ptr == NULL)
         return 0;
-    *chave = lista -> ptr -> chave;
-    lista -> ptr = lista -> ptr -> prox;
+
+    *chave = lista->ptr->chave;
+    lista->ptr = lista->ptr->prox;
+
     return 1;
 }
