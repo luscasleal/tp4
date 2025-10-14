@@ -96,12 +96,11 @@ int lista_insere_ordenado (struct lista *lista, int chave){
 
     n -> chave = chave;
 
-/*     if (lista -> ini == NULL){
+    if (lista -> ini == NULL){
         lista -> ini = n;
+        lista -> tamanho++;
         return 1;
-    } */
-
-    position = lista -> ini;
+    }
 
     if (chave < (lista -> ini) -> chave){
         n -> prox = lista -> ini;
@@ -110,15 +109,22 @@ int lista_insere_ordenado (struct lista *lista, int chave){
         return 1;
     }
 
-    
+    position = lista -> ini;
+
     while (chave > position -> chave && position -> prox != NULL){
         anterior = position;
         position = position -> prox;
     }
+   
+    if (!(chave > position -> chave)){
+        n -> prox = position;
+        anterior -> prox = n;
+        lista -> tamanho++;
+        return 1;
+    }
 
-    n -> prox = position;
-    anterior -> prox = n;
-
+    position -> prox = n;
+    n -> prox = NULL;
     lista -> tamanho++;
     return 1;
 
