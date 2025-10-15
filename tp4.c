@@ -176,7 +176,7 @@ int main (void)
     printf ("Esperado: tem que mostrar remover de 11 ate 15\n");
     teste_insere_ordenado (l); 
     printf ("\n\n");
- /* 
+
     printf ("Teste 8: remover 5 elementos em ordem:\n");
     printf ("Esperado: tem que imprimir a lista 5 vezes, sempre ordenada\n");
     printf ("          Ao final, mostrar a mensagem 'lista vazia'\n");
@@ -200,7 +200,9 @@ int main (void)
     printf ("          E nao pode ter segfault\n");
     l = lista_cria ();
     lista_destroi (&l);
-    printf ("\n\n"); */
+    printf ("\n\n"); 
+    
+     /* */
 
     return 0;
 }
