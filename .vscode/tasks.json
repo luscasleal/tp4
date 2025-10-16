@@ -1,0 +1,23 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "gcc build project",
+            "type": "shell",
+            "command": "gcc",
+            "args": [
+                "tp4.c",
+                "lista.c",
+                "lista.h",
+                "-o",
+                "tp4",
+                "-g"
+            ],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "problemMatcher": ["$gcc"]
+        }
+    ]
+}

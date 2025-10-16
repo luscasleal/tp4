@@ -48,7 +48,7 @@ void lista_destroi (struct lista **lista){
     }
 
 int lista_insere_inicio (struct lista *lista, int chave){
-    if (!lista)
+/*     if (!lista)
         return 0;
 
     struct nodo *n;
@@ -57,12 +57,35 @@ int lista_insere_inicio (struct lista *lista, int chave){
     if(!n)
         return 0;
 
+            
     n -> chave = chave;
     n -> prox = lista -> ini;
 
     lista -> ini = n;
     lista -> tamanho++;
 
+    return 1; */
+
+    if (!lista)
+        return 0;
+
+    struct nodo *n = malloc(sizeof(struct nodo));
+    if (!n)
+        return 0;
+
+    n->chave = chave;
+    n->prox = NULL; /*  // último nó termina aqui */
+
+    if (lista->ini == NULL) {  /* // lista vazia */
+        lista->ini = n;
+    } else {
+        struct nodo *p = lista->ini;
+        while (p->prox != NULL)  /* // vai até o último nó */
+            p = p->prox;
+        p->prox = n;
+    }
+
+    lista->tamanho++;
     return 1;
 
 }
@@ -98,6 +121,7 @@ int lista_insere_fim (struct lista *lista, int chave){
 
     n -> chave = chave;
     n -> prox = NULL;
+    
     lista -> tamanho++;
     return 1;
     }
