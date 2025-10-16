@@ -68,14 +68,18 @@ int lista_insere_inicio (struct lista *lista, int chave){
 }
 
 int lista_insere_fim (struct lista *lista, int chave){
-    struct nodo *n, *fim;
+    struct nodo *n/* , *fim */;
     n = malloc (sizeof(struct nodo));
     if (!n)
         return 0;
 
-    n -> chave = chave;
-    n -> prox = NULL;
+    
 
+    struct nodo **p = &lista->ini;
+
+    while (*p != NULL)
+        p = &(*p)->prox;
+/* 
     if (lista -> ini == NULL)
     {
         lista -> ini = n;
@@ -87,12 +91,16 @@ int lista_insere_fim (struct lista *lista, int chave){
     while (fim -> prox != NULL){
         fim = fim -> prox;  
     }
+ */
+   /*  fim -> prox = n; */
 
-    fim -> prox = n;
+    *p = n;
+
+    n -> chave = chave;
+    n -> prox = NULL;
     lista -> tamanho++;
     return 1;
     }
-}
 
 int lista_insere_ordenado (struct lista *lista, int chave){
     if (!lista)
